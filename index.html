@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeteasNFT</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+
+  <body>
+    <!-- navbar -->
+    <nav
+      class="navbar navbar-expand-lg sticky-top"
+      style="background-color: #170921"
+    >
+      <div class="container">
+        <a
+          class="navbar-brand text-white d-flex align-items-center gap-2"
+          href="index.html"
+        >
+          <i
+            class="bi bi-hexagon-fill text-magenta"
+            style="color: var(--accent-pink)"
+          ></i>
+          Meteas NFT
+        </a>
+        <button
+          class="navbar-toggler navbar-dark"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+
+            <!-- Events Menu Cấp 2 (Dropdown) -->
+            <li class="nav-item dropdown bg">
+              <a
+                class="nav-link"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Events <i class="bi bi-chevron-down small"></i>
+              </a>
+
+              <ul
+                class="dropdown-menu border-0 mt-4"
+                style="background-color: rgb(56, 55, 55)"
+                id="menu-2"
+              >
+                <li>
+                  <a class="dropdown-item text-light bg-transparent" href=""
+                    >COLDPLAY LIVE TOUR 2026</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-light bg-transparent" href=""
+                    >COLDPLAY LIVE TOUR 2027</a
+                  >
+                </li>
+
+                <!-- render event -->
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#"
+                >Community <i class="bi bi-chevron-down small"></i
+              ></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#"
+                >Artist <i class="bi bi-chevron-down small"></i
+              ></a>
+            </li>
+          </ul>
+          <!-- SEARCH -->
+          <form class="d-flex my-3 my-lg-0 mx-lg-3">
+            <input class="search" type="search" placeholder="⌕ Search...." />
+          </form>
+
+          <!-- KHỐI TÀI KHOẢN (TỰ ĐỘNG CHUYỂN ĐỔI BẰNG JS) -->
+          <!-- 1. Khi CHƯA đăng nhập -->
+          <div id="auth-buttons" class="d-flex gap-2">
+            <button
+              class="btn btn-sm text-light"
+              data-bs-toggle="modal"
+              data-bs-target="#authModal"
+            >
+              Sign in
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+          <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+              <h2 class="hero-title mb-5">
+                COLDPLAY LIVE TOUR with
+                <span style="font-size: 25px">Experience the magic live</span>
+                <span class="badge-nft">NFT Tickets</span>
+              </h2>
+              <p
+                class="text-secondary mb-5"
+                style="max-width: 440px; font-size: 0.85rem"
+              >
+                Welcome To The World Of Music Events, Where You Can Discover,
+                Buy, And Own NFT Tickets For Your Favorite Concerts. Enjoy
+                Exclusive Experiences And All The Cool Features From Us.
+              </p>
+              <div class="">
+                <div class="d-flex gap-3 mb-4">
+                  <button class="btn btn-explore">Explore Now</button>
+                  <button class="btn btn-how">How It Works</button>
+                </div>
+
+                <div class="d-flex gap-3" style="max-width: 360px">
+                  <div class="stat-box flex-fill">
+                    <div class="stat-number">100K+</div>
+                    <div class="stat-label">Customer</div>
+                  </div>
+                  <div class="stat-box flex-fill">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Tickets</div>
+                  </div>
+                  <div class="stat-box flex-fill">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Owner</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 text-center">
+              <div class="hero-img-container">
+                <img
+                  src="./images/banner.png"
+                  class="blended-character"
+                  style="max-height: 1200px; object-fit: cover"
+                  alt="NFT Character"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Thanh chạy Quảng Cáo -->
+        <section class="mb-2">
+          <div class="ticker-wrapper py-2 overflow-hidden">
+            <!-- Dùng gap-5 cho cả track để điểm nối 2 khối-->
+            <div class="ticker-track d-flex align-items-center gap-5">
+              <!-- KHỐI 1 -->
+              <div class="ticker-content d-flex align-items-center gap-5">
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-tether.png?set=set4&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="USDT"
+                  />
+                  <span class="fw-bold text-secondary"
+                    >Birb Vibes TCG Promo #1</span
+                  >
+                  <span class="text-warning">$1.00</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 0.01%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-bnb.png?set=set2&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="BNB"
+                  />
+                  <span class="fw-bold text-secondary">moonbirds #1</span>
+                  <span class="text-warning">$693.92</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 0.87%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-xrp.png?set=set1&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="XRP"
+                  />
+                  <span class="fw-bold text-secondary"
+                    >Birb Vibes TCG Promo #2</span
+                  >
+                  <span class="text-warning">$1.40</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 1.15%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-btc.png?set=set3&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="BTC"
+                  />
+                  <span class="fw-bold text-secondary">moonbirds #2</span>
+                  <span class="text-warning">$65,420</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 2.40%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-eth.png?set=set4&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="ETH"
+                  />
+                  <span class="fw-bold text-secondary">Axie #7226162</span>
+                  <span class="text-warning">$3,510</span>
+                  <span class="text-danger small"
+                    ><i class="bi bi-triangle-down-fill small"></i> 0.45%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-sol.png?set=set1&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="SOL"
+                  />
+                  <span class="fw-bold text-secondary">Axie #7307456</span>
+                  <span class="text-warning">$145.50</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 4.12%</span
+                  >
+                </div>
+              </div>
+
+              <!-- KHỐI 2 (Nhân bản 100% giống Khối 1) -->
+              <div class="ticker-content d-flex align-items-center gap-5">
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-tether.png?set=set4&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="USDT"
+                  />
+                  <span class="fw-bold text-secondary"
+                    >Birb Vibes TCG Promo #1</span
+                  >
+                  <span class="text-warning">$1.00</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 0.01%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-bnb.png?set=set2&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="BNB"
+                  />
+                  <span class="fw-bold text-secondary">moonbirds #1</span>
+                  <span class="text-warning">$693.92</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 0.87%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-xrp.png?set=set1&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="XRP"
+                  />
+                  <span class="fw-bold text-secondary"
+                    >Birb Vibes TCG Promo #2</span
+                  >
+                  <span class="text-warning">$1.40</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 1.15%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-btc.png?set=set3&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="BTC"
+                  />
+                  <span class="fw-bold text-secondary">moonbirds #2</span>
+                  <span class="text-warning">$65,420</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 2.40%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-eth.png?set=set4&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="ETH"
+                  />
+                  <span class="fw-bold text-secondary">Axie #7226162</span>
+                  <span class="text-warning">$3,510</span>
+                  <span class="text-danger small"
+                    ><i class="bi bi-triangle-down-fill small"></i> 0.45%</span
+                  >
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <img
+                    src="https://robohash.org/nft-sol.png?set=set1&size=100x100"
+                    width="24"
+                    height="24"
+                    class="rounded-circle"
+                    alt="SOL"
+                  />
+                  <span class="fw-bold text-secondary">Axie #7307456</span>
+                  <span class="text-warning">$145.50</span>
+                  <span class="text-success small"
+                    ><i class="bi bi-triangle-fill small"></i> 4.12%</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOP COLLECTION SECTION -->
+        <p class="section-title">Top September 2026</p>
+
+        <!-- DANH SÁCH SỰ KIỆN -->
+        <div class="row g-3" id="event-list">
+          <!-- Event 1 -->
+          <div class="col-md-4">
+            <a
+              href=""
+              style="text-decoration: none; color: white"
+              data-bs-toggle="modal"
+              data-bs-target="#eventModal1"
+            >
+              <div class="collection-card">
+                <span class="collection-index">1</span>
+                <img src="./images/1.jpg" class="collection-avatar" alt="NFT" />
+                <div class="flex-fill">
+                  <p class="collection-name">PUNK ROCK NIGHT 2026</p>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span>
+                      Location:
+                      <strong>Nhà Văn Hóa Thanh Niên, TP.HCM</strong>
+                    </span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span style="color: rgb(231, 137, 23)">
+                      Price: <strong>$80</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="col-md-4">
+            <a
+              href=""
+              style="text-decoration: none; color: white"
+              data-bs-toggle="modal"
+              data-bs-target="#eventModal2"
+            >
+              <div class="collection-card">
+                <span class="collection-index">2</span>
+                <img src="./images/2.jpg" class="collection-avatar" alt="NFT" />
+                <div class="flex-fill">
+                  <p class="collection-name">PUNK REVOLUTION FEST</p>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span>
+                      Location:
+                      <strong>The Observatory, TP.HCM</strong>
+                    </span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span style="color: rgb(231, 137, 23)">
+                      Price: <strong>$80</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="col-md-4">
+            <a
+              href=""
+              style="text-decoration: none; color: white"
+              data-bs-toggle="modal"
+              data-bs-target="#eventModal3"
+            >
+              <div class="collection-card">
+                <span class="collection-index">3</span>
+                <img src="./images/3.jpg" class="collection-avatar" alt="NFT" />
+                <div class="flex-fill">
+                  <p class="collection-name">REGGAE STREET VIBES</p>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span>
+                      Location:
+                      <strong>Công viên Bờ sông Sài Gòn, TP.Thủ Đức</strong>
+                    </span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span style="color: rgb(231, 137, 23)">
+                      Price: <strong>$80</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Event 4 -->
+          <div class="col-md-4">
+            <a
+              href=""
+              style="text-decoration: none; color: white"
+              data-bs-toggle="modal"
+              data-bs-target="#eventModal4"
+            >
+              <div class="collection-card">
+                <span class="collection-index">4</span>
+                <img src="./images/4.jpg" class="collection-avatar" alt="NFT" />
+                <div class="flex-fill">
+                  <p class="collection-name">NEON INK UNDERGROUND</p>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span>
+                      Location:
+                      <strong>Yoko Cafe, TP.HCM</strong>
+                    </span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span style="color: rgb(231, 137, 23)">
+                      Price: <strong>$80</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Event 5 -->
+          <div class="col-md-4">
+            <a
+              href=""
+              style="text-decoration: none; color: white"
+              data-bs-toggle="modal"
+              data-bs-target="#eventModal5"
+            >
+              <div class="collection-card">
+                <span class="collection-index">5</span>
+                <img src="./images/5.jpg" class="collection-avatar" alt="NFT" />
+                <div class="flex-fill">
+                  <p class="collection-name">ELECTRIC GUITAR LIVE</p>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span>
+                      Location:
+                      <strong>Nhà hát Hòa Bình, TP.HCM</strong>
+                    </span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span style="color: rgb(231, 137, 23)">
+                      Price: <strong>$80</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Event 6 -->
+          <div class="col-md-4">
+            <a
+              href=""
+              style="text-decoration: none; color: white"
+              data-bs-toggle="modal"
+              data-bs-target="#eventModal6"
+            >
+              <div class="collection-card">
+                <span class="collection-index">6</span>
+                <img src="./images/6.jpg" class="collection-avatar" alt="NFT" />
+                <div class="flex-fill">
+                  <p class="collection-name">COLDPLAY LIVE TOUR 2026</p>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span>
+                      Location:
+                      <strong>Nhà Thi Đấu Phú Thọ, Tp.Hcm</strong>
+                    </span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between collection-meta mt-1"
+                  >
+                    <span style="color: rgb(231, 137, 23)">
+                      Price: <strong>$80</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- METEAS NFT FEATURE BANNER -->
+        <section class="feature-banner">
+          <div class="row align-items-center gy-4">
+            <div class="col-lg-5 feature-image">
+              <div>
+                <img src="./images/a.png" class="kt-img" alt="Feature NFT" />
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <h2 class="mb-3" style="font-size: 50px">Music Event NFT</h2>
+              <p class="text-secondary small mb-3">
+                Music Event Ticketing Platform Brings Together Music Lovers,
+                Artists, And Event Organizers On A Single Platform To Discover,
+                Book, And Own Digital Tickets For Music Events. The Platform
+                Features 3 Product Lines:
+              </p>
+              <ul class="text-secondary small list-unstyled">
+                <li class="mb-2">
+                  • <strong>Marketplace:</strong> Discover, Browse, And Purchase
+                  Tickets For Concerts, Festivals, And Exclusive Music Events
+                  From Organizers Around The World.
+                </li>
+                <li class="mb-2">
+                  • <strong>Events:</strong>Explore Upcoming Concerts And
+                  Premium Music Events Featuring Popular Artists, Exclusive
+                  Performances, And Special Experiences.
+                </li>
+                <li class="mb-5">
+                  • <strong>NFT Tickets:</strong> Own Secure And Unique NFT
+                  Tickets That Provide Access To Music Events, Exclusive
+                  Benefits, And Collectible Digital Experiences.
+                </li>
+              </ul>
+              <button class="btn btn-explore">Read More</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOP UPCOMING EVENTS -->
+        <section class="my-5">
+          <p class="section-title text-center mb-4">Top Upcoming Events</p>
+          <!-- CAROUSEL -->
+          <div
+            id="creatorCarousel"
+            class="carousel slide"
+            data-bs-interval="false"
+          >
+            <!-- CÁC SLIDE -->
+            <div class="carousel-inner">
+              <!-- SLIDE 1 -->
+              <div class="carousel-item active">
+                <div class="row g-3 justify-content-center">
+                  <!-- CARD 1 -->
+                  <div class="col-6" style="width: 20%; flex: 0 0 auto">
+                    <div class="creator-card">
+                      <div class="creator">
+                        <a href="">
+                          <img
+                            src="./images/7.jpg"
+                            class="creator-avatar"
+                            alt="John Doe"
+                          />
+                        </a>
+                      </div>
+                      <h6 class="fw-bold mb-1" style="font-size: 0.9rem">
+                        Robert Fox
+                      </h6>
+                      <div
+                        class="text-magenta small fw-bold"
+                        style="color: var(--accent-pink); font-size: 0.8rem"
+                      >
+                        $5,000,000+
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- CARD 2 -->
+                  <div class="col-6" style="width: 20%; flex: 0 0 auto">
+                    <div class="creator-card">
+                      <div class="creator">
+                        <a href="">
+                          <img
+                            src="./images/8.jpg"
+                            class="creator-avatar"
+                            alt="John Doe"
+                          />
+                        </a>
+                      </div>
+                      <h6 class="fw-bold mb-1" style="font-size: 0.9rem">
+                        Robert Fox
+                      </h6>
+                      <div
+                        class="text-magenta small fw-bold"
+                        style="color: var(--accent-pink); font-size: 0.8rem"
+                      >
+                        $5,000,000+
+                      </div>
+                    </div>
+                  </div>
+                  <!-- CARD 3 -->
+                  <div class="col-6" style="width: 20%; flex: 0 0 auto">
+                    <div class="creator-card">
+                      <div class="creator">
+                        <a href="">
+                          <img
+                            src="./images/9.jpg"
+                            class="creator-avatar"
+                            alt="John Doe"
+                          />
+                        </a>
+                      </div>
+                      <h6 class="fw-bold mb-1" style="font-size: 0.9rem">
+                        Robert Fox
+                      </h6>
+                      <div
+                        class="text-magenta small fw-bold"
+                        style="color: var(--accent-pink); font-size: 0.8rem"
+                      >
+                        $5,000,000+
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- CARD 4 -->
+                  <div class="col-6" style="width: 20%; flex: 0 0 auto">
+                    <div class="creator-card">
+                      <div class="creator">
+                        <a href="">
+                          <img
+                            src="./images/10.jpg"
+                            class="creator-avatar"
+                            alt="John Doe"
+                          />
+                        </a>
+                      </div>
+                      <h6 class="fw-bold mb-1" style="font-size: 0.9rem">
+                        Robert Fox
+                      </h6>
+                      <div
+                        class="text-magenta small fw-bold"
+                        style="color: var(--accent-pink); font-size: 0.8rem"
+                      >
+                        $5,000,000+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 2 -->
+              <div class="carousel-item">
+                <div class="row g-3 justify-content-center">
+                  <!-- CARD 5 -->
+                  <div class="col-6" style="width: 20%; flex: 0 0 auto">
+                    <div class="creator-card">
+                      <div class="creator">
+                        <a href="">
+                          <img
+                            src="./images/7.jpg"
+                            class="creator-avatar"
+                            alt="John Doe"
+                          />
+                        </a>
+                      </div>
+                      <h6 class="fw-bold mb-1" style="font-size: 0.9rem">
+                        Robert Fox
+                      </h6>
+                      <div
+                        class="text-magenta small fw-bold"
+                        style="color: var(--accent-pink); font-size: 0.8rem"
+                      >
+                        $5,000,000+
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- CARD 6 -->
+                  <div class="col-6" style="width: 20%; flex: 0 0 auto">
+                    <div class="creator-card">
+                      <div class="creator">
+                        <a href="">
+                          <img
+                            src="./images/8.jpg"
+                            class="creator-avatar"
+                            alt="John Doe"
+                          />
+                        </a>
+                      </div>
+                      <h6 class="fw-bold mb-1" style="font-size: 0.9rem">
+                        Robert Fox
+                      </h6>
+                      <div
+                        class="text-magenta small fw-bold"
+                        style="color: var(--accent-pink); font-size: 0.8rem"
+                      >
+                        $5,000,000+
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- CARD 7 -->
+                  <div class="col-6" style="width: 20%; flex: 0 0 auto">
+                    <div class="creator-card">
+                      <div class="creator">
+                        <a href="">
+                          <img
+                            src="./images/9.jpg"
+                            class="creator-avatar"
+                            alt="John Doe"
+                          />
+                        </a>
+                      </div>
+                      <h6 class="fw-bold mb-1" style="font-size: 0.9rem">
+                        Robert Fox
+                      </h6>
+                      <div
+                        class="text-magenta small fw-bold"
+                        style="color: var(--accent-pink); font-size: 0.8rem"
+                      >
+                        $5,000,000+
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- CARD 8 -->
+                  <div class="col-6" style="width: 20%; flex: 0 0 auto">
+                    <div class="creator-card">
+                      <div class="creator">
+                        <a href="">
+                          <img
+                            src="./images/10.jpg"
+                            class="creator-avatar"
+                            alt="John Doe"
+                          />
+                        </a>
+                      </div>
+                      <h6 class="fw-bold mb-1" style="font-size: 0.9rem">
+                        Robert Fox
+                      </h6>
+                      <div
+                        class="text-magenta small fw-bold"
+                        style="color: var(--accent-pink); font-size: 0.8rem"
+                      >
+                        $5,000,000+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- NÚT TRÁI -->
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#creatorCarousel"
+              data-bs-slide="prev"
+            >
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <!-- NÚT PHẢI -->
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#creatorCarousel"
+              data-bs-slide="next"
+            >
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- JOIN MARKETPLACE BANNER -->
+      <div class="container-fluid px-0">
+        <div class="join-banner">
+          <div class="row align-items-center gy-3">
+            <div class="col-md-6 join-left">
+              <h2
+                class="fw-bold text-white"
+                style="font-size: 40px; padding-bottom: 40px"
+              >
+                Join The<br />
+                NFT Marketplace
+              </h2>
+              <button
+                class="btn btn-outline-light rounded-2 px-4 py-2 text-uppercase fw-bold"
+                style="font-size: 0.75rem"
+              >
+                Let's Start
+              </button>
+            </div>
+            <div class="col-md-6">
+              <div>
+                <img
+                  class="join-img img-fluid shadow"
+                  src="./images/b.jpeg"
+                  alt="Marketplace Art"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- FOOTER -->
+    <footer style="background-color: #170921">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-3 col-6">
+            <h6>About Us</h6>
+            <ul>
+              <li><a href="#">About Meteas NFT</a></li>
+              <li><a href="#">Career</a></li>
+              <li><a href="#">Community</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Terms</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-6">
+            <h6>Links</h6>
+            <ul>
+              <li><a href="#">RARI Token</a></li>
+              <li><a href="#">Bug Bounty</a></li>
+              <li><a href="#">Become A Partner</a></li>
+              <li><a href="#">Branding</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-6">
+            <h6>Resources</h6>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Platform Status</a></li>
+              <li><a href="#">Partners</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Newsletter</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-6">
+            <h6>Community</h6>
+            <div class="d-flex gap-3 fs-5">
+              <a href="#" class="text-secondary"
+                ><i class="bi bi-discord"></i
+              ></a>
+              <a href="#" class="text-secondary"
+                ><i class="bi bi-telegram"></i
+              ></a>
+              <a href="#" class="text-secondary"
+                ><i class="bi bi-twitter-x"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- VÙNG CHÈN DỘNG AUTH MODAL -->
+    <!-- Event 1 Modal -->
+    <div class="modal fade" id="eventModal1" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content shadow-lg bg-dark text-white border-secondary"
+        >
+          <div class="modal-header border-0 pb-0">
+            <button
+              type="button"
+              class="btn-close btn-close-black"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4 align-items-center mb-4">
+              <div class="col-md-5 text-center">
+                <img
+                  src="./images/1.jpg"
+                  alt="Event Banner"
+                  class="img-fluid rounded-3 shadow modal-img"
+                />
+              </div>
+              <div class="col-md-7">
+                <span
+                  class="badge mb-2 px-3 py-1"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                  >NFT Ticket</span
+                >
+                <h3 class="fw-bold mb-2 text-dark">PUNK ROCK NIGHT 2026</h3>
+                <p class="text-muted small mb-3">
+                  Artist:
+                  <span class="fw-semibold" style="color: #c084fc"
+                    >Coldplay</span
+                  >
+                </p>
+                <div class="fs-4 text-warning mb-3">Price: $80</div>
+                <div
+                  class="p-3 bg-secondary bg-opacity-25 rounded-3 border border-secondary small"
+                >
+                  <div class="fw-semibold text-dark mb-2">
+                    <i class="bi bi-geo-alt text-danger me-1"></i> Location: Nhà
+                    Văn Hóa Thanh Niên, TP.HCM
+                  </div>
+                  <div class="fw-semibold text-dark">
+                    <i class="bi bi-clock text-danger me-1"></i> Time: 20:00,
+                    Thứ 7, 20/09/2026
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted small">Công nghệ Blockchain NFT</span>
+                <button
+                  type="button"
+                  class="btn w-100 w-md-auto px-4 py-2 text-white fw-bold"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                >
+                  Join Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 2 Modal -->
+    <div class="modal fade" id="eventModal2" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content shadow-lg bg-dark text-white border-secondary"
+        >
+          <div class="modal-header border-0 pb-0">
+            <button
+              type="button"
+              class="btn-close btn-close-black"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4 align-items-center mb-4">
+              <div class="col-md-5 text-center">
+                <img
+                  src="./images/2.jpg"
+                  alt="Event Banner"
+                  class="img-fluid rounded-3 shadow modal-img"
+                />
+              </div>
+              <div class="col-md-7">
+                <span
+                  class="badge mb-2 px-3 py-1"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                  >NFT Ticket</span
+                >
+                <h3 class="fw-bold mb-2 text-dark">PUNK REVOLUTION FEST</h3>
+                <p class="text-muted small mb-3">
+                  Artist:
+                  <span class="fw-semibold" style="color: #c084fc"
+                    >Coldplay</span
+                  >
+                </p>
+                <div class="fs-4 text-warning mb-3">Price: $80</div>
+                <div
+                  class="p-3 bg-secondary bg-opacity-25 rounded-3 border border-secondary small"
+                >
+                  <div class="fw-semibold text-dark mb-2">
+                    <i class="bi bi-geo-alt text-danger me-1"></i> Location: The
+                    Observatory, TP.HCM
+                  </div>
+                  <div class="fw-semibold text-dark">
+                    <i class="bi bi-clock text-danger me-1"></i> Time: 20:00,
+                    Thứ 7, 20/09/2026
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted small">Công nghệ Blockchain NFT</span>
+                <button
+                  type="button"
+                  class="btn w-100 w-md-auto px-4 py-2 text-white fw-bold"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                >
+                  Join Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 3 Modal -->
+    <div class="modal fade" id="eventModal3" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content shadow-lg bg-dark text-white border-secondary"
+        >
+          <div class="modal-header border-0 pb-0">
+            <button
+              type="button"
+              class="btn-close btn-close-black"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4 align-items-center mb-4">
+              <div class="col-md-5 text-center">
+                <img
+                  src="./images/3.jpg"
+                  alt="Event Banner"
+                  class="img-fluid rounded-3 shadow modal-img"
+                />
+              </div>
+              <div class="col-md-7">
+                <span
+                  class="badge mb-2 px-3 py-1"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                  >NFT Ticket</span
+                >
+                <h3 class="fw-bold mb-2 text-dark">REGGAE STREET VIBES</h3>
+                <p class="text-muted small mb-3">
+                  Artist:
+                  <span class="fw-semibold" style="color: #c084fc"
+                    >Coldplay</span
+                  >
+                </p>
+                <div class="fs-4 text-warning mb-3">Price: $80</div>
+                <div
+                  class="p-3 bg-secondary bg-opacity-25 rounded-3 border border-secondary small"
+                >
+                  <div class="fw-semibold text-dark mb-2">
+                    <i class="bi bi-geo-alt text-danger me-1"></i> Location:
+                    Công viên Bờ sông Sài Gòn, TP.Thủ Đức
+                  </div>
+                  <div class="fw-semibold text-dark">
+                    <i class="bi bi-clock text-danger me-1"></i> Time: 20:00,
+                    Thứ 7, 20/09/2026
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted small">Công nghệ Blockchain NFT</span>
+                <button
+                  type="button"
+                  class="btn w-100 w-md-auto px-4 py-2 text-white fw-bold"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                >
+                  Join Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 4 Modal -->
+    <div class="modal fade" id="eventModal4" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content shadow-lg bg-dark text-white border-secondary"
+        >
+          <div class="modal-header border-0 pb-0">
+            <button
+              type="button"
+              class="btn-close btn-close-black"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4 align-items-center mb-4">
+              <div class="col-md-5 text-center">
+                <img
+                  src="./images/4.jpg"
+                  alt="Event Banner"
+                  class="img-fluid rounded-3 shadow modal-img"
+                />
+              </div>
+              <div class="col-md-7">
+                <span
+                  class="badge mb-2 px-3 py-1"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                  >NFT Ticket</span
+                >
+                <h3 class="fw-bold mb-2 text-dark">NEON INK UNDERGROUND</h3>
+                <p class="text-muted small mb-3">
+                  Artist:
+                  <span class="fw-semibold" style="color: #c084fc"
+                    >Coldplay</span
+                  >
+                </p>
+                <div class="fs-4 text-warning mb-3">Price: $80</div>
+                <div
+                  class="p-3 bg-secondary bg-opacity-25 rounded-3 border border-secondary small"
+                >
+                  <div class="fw-semibold text-dark mb-2">
+                    <i class="bi bi-geo-alt text-danger me-1"></i> Location:
+                    Yoko Cafe, TP.HCM
+                  </div>
+                  <div class="fw-semibold text-dark">
+                    <i class="bi bi-clock text-danger me-1"></i> Time: 20:00,
+                    Thứ 7, 20/09/2026
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted small">Công nghệ Blockchain NFT</span>
+                <button
+                  type="button"
+                  class="btn w-100 w-md-auto px-4 py-2 text-white fw-bold"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                >
+                  Join Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 5 Modal -->
+    <div class="modal fade" id="eventModal5" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content shadow-lg bg-dark text-white border-secondary"
+        >
+          <div class="modal-header border-0 pb-0">
+            <button
+              type="button"
+              class="btn-close btn-close-black"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4 align-items-center mb-4">
+              <div class="col-md-5 text-center">
+                <img
+                  src="./images/5.jpg"
+                  alt="Event Banner"
+                  class="img-fluid rounded-3 shadow modal-img"
+                />
+              </div>
+              <div class="col-md-7">
+                <span
+                  class="badge mb-2 px-3 py-1"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                  >NFT Ticket</span
+                >
+                <h3 class="fw-bold mb-2 text-dark">ELECTRIC GUITAR LIVE</h3>
+                <p class="text-muted small mb-3">
+                  Artist:
+                  <span class="fw-semibold" style="color: #c084fc"
+                    >Coldplay</span
+                  >
+                </p>
+                <div class="fs-4 text-warning mb-3">Price: $80</div>
+                <div
+                  class="p-3 bg-secondary bg-opacity-25 rounded-3 border border-secondary small"
+                >
+                  <div class="fw-semibold text-dark mb-2">
+                    <i class="bi bi-geo-alt text-danger me-1"></i> Location: Nhà
+                    hát Hòa Bình, TP.HCM
+                  </div>
+                  <div class="fw-semibold text-dark">
+                    <i class="bi bi-clock text-danger me-1"></i> Time: 20:00,
+                    Thứ 7, 20/09/2026
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted small">Công nghệ Blockchain NFT</span>
+                <button
+                  type="button"
+                  class="btn w-100 w-md-auto px-4 py-2 text-white fw-bold"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                >
+                  Join Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 6 Modal -->
+    <div class="modal fade" id="eventModal6" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content shadow-lg bg-dark text-white border-secondary"
+        >
+          <div class="modal-header border-0 pb-0">
+            <button
+              type="button"
+              class="btn-close btn-close-black"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4 align-items-center mb-4">
+              <div class="col-md-5 text-center">
+                <img
+                  src="./images/6.jpg"
+                  alt="Event Banner"
+                  class="img-fluid rounded-3 shadow modal-img"
+                />
+              </div>
+              <div class="col-md-7">
+                <span
+                  class="badge mb-2 px-3 py-1"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                  >NFT Ticket</span
+                >
+                <h3 class="fw-bold mb-2 text-dark">COLDPLAY LIVE TOUR 2026</h3>
+                <p class="text-muted small mb-3">
+                  Artist:
+                  <span class="fw-semibold" style="color: #c084fc"
+                    >Coldplay</span
+                  >
+                </p>
+                <div class="fs-4 text-warning mb-3">Price: $80</div>
+                <div
+                  class="p-3 bg-secondary bg-opacity-25 rounded-3 border border-secondary small"
+                >
+                  <div class="fw-semibold text-dark mb-2">
+                    <i class="bi bi-geo-alt text-danger me-1"></i> Location: Nhà
+                    Thi Đấu Phú Thọ, Tp.Hcm
+                  </div>
+                  <div class="fw-semibold text-dark">
+                    <i class="bi bi-clock text-danger me-1"></i> Time: 20:00,
+                    Thứ 7, 20/09/2026
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted small">Công nghệ Blockchain NFT</span>
+                <button
+                  type="button"
+                  class="btn w-100 w-md-auto px-4 py-2 text-white fw-bold"
+                  style="background: linear-gradient(90deg, #c026d3, #a855f7)"
+                >
+                  Join Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
